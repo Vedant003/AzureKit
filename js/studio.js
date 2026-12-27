@@ -1,10 +1,3 @@
-const groups = {
-  Workspace: [6, 7, 0, 8, 5, 21],
-  Commands: [1, 2, 17],
-  Networking: [9, 10, 3],
-  Governance: [4, 19, 18],
-  Utilities: [11, 12, 13, 14, 15, 16, 20, 22],
-};
 titles[4] = "Template Analyzer";
 titles.push(
   "Dashboard",
@@ -13,9 +6,33 @@ titles.push(
   ...Object.values(specs).map((a) => a[0]),
   "Favorites & History",
   "Settings",
+  "Terraform Generator",
+  "Bicep Generator",
 );
+const terraformPage = titles.indexOf("Terraform Generator");
+const bicepPage = titles.indexOf("Bicep Generator");
+const generators = {
+  [bicepPage]: {
+    name: "Bicep",
+    file: "main.bicep",
+    hint: "Download the Bicep ZIP, extract all files together and run bicep build main.bicep. The ARM template is a local module. Keep secrets out of parameters.json.",
+  },
+  [terraformPage]: {
+    name: "Terraform",
+    file: "main.tf",
+    hint: "Download the Terraform ZIP and extract all files together. Run terraform init and terraform validate, then review terraform plan in the intended subscription.",
+  },
+};
+const groups = {
+  Workspace: [6, 7, 0, bicepPage, terraformPage, 8, 5, 21],
+  Commands: [1, 2, 17],
+  Networking: [9, 10, 3],
+  Governance: [4, 19, 18],
+  Utilities: [11, 12, 13, 14, 15, 16, 20, 22],
+};
 const symbols = [
-  0, 1, 2, 3, 4, 5, 12, 11, 15, 3, 4, 12, 0, 0, 7, 0, 3, 1, 7, 4, 3, 5, 11,
+  0, 1, 2, 3, 4, 5, 12, 11, 15, 3, 4, 12, 0, 0, 7, 0, 3, 1, 7, 4, 3, 5, 11, 0,
+  0,
 ];
 const navButton = (i) =>
   '<button data-page="' +
@@ -32,11 +49,7 @@ $("nav").innerHTML = Object.entries(groups)
       "<small>" + k.toUpperCase() + "</small>" + v.map(navButton).join(""),
   )
   .join("");
-choices.push(
-  ...titles.slice(6).map((t, i) => [t, i + 6]),
-  ["Bicep Generator", 0],
-  ["Terraform Generator", 0],
-);
+choices.push(...titles.slice(6).map((t, i) => [t, i + 6]));
 function read(k, f) {
   try {
     return JSON.parse(localStorage.getItem("ak-" + k)) ?? f;
@@ -56,6 +69,7 @@ let favorites = read("favorites", []),
   steps = [],
   policy = { tags: "environment", year: "2022", prefix: "" };
 function decorate() {
+  document.body.classList.toggle("planning", page === 7);
   document
     .querySelectorAll("nav button")
     .forEach((b) => b.classList.toggle("active", +b.dataset.page == page));
@@ -66,9 +80,13 @@ function decorate() {
       0: "Configure once for ARM, Bicep and Terraform.",
       4: "Inspect classic ARM JSON against local checks and your naming and tag policies.",
       6: "Plan, generate and review your Azure infrastructure.",
-      7: "Drag nodes to arrange your project. Select a node to manage deployment dependencies.",
+      7: "Arrange resources, map traffic and plan deployment order.",
       8: "Starting points for your project. Opening a blueprint replaces the builder contents.",
       21: "Pinned tasks and recently copied or downloaded commands. Values stay out of history.",
+      [bicepPage]:
+        "Generate main.bicep with your ARM template as a local module.",
+      [terraformPage]:
+        "Generate an AzureRM template deployment for the current project. Terraform manages the stack as a unit.",
       22: "Personalize this browser.",
     }[page] ||
     $("#desc").textContent;
@@ -90,6 +108,10 @@ function cards(ids) {
             specs[i]?.[2] ||
               {
                 0: "ARM, Bicep and Terraform files",
+                [bicepPage]:
+                  "Preview main.bicep and download its template and parameters",
+                [terraformPage]:
+                  "Preview main.tf and download its ARM template and parameters",
                 7: "Arrange resources and connect dependencies",
                 8: "Start from a reference architecture",
                 1: "Generate Bash scripts",
@@ -118,9 +140,9 @@ function dashboard() {
     "</div>" +
     button("Open builder →", "go(0)", "btn push") +
     "</div><h2>Build and review</h2>" +
-    cards([7, 8, 0, 4, 9, 11]) +
+    cards([7, 0, bicepPage, terraformPage, 8, 4, 9]) +
     "<h2>Quick tools</h2>" +
-    cards([1, 2, 17, 10, 18, 19, 12, 13, 14, 15, 16, 20, 3, 5, 21]);
+    cards([11, 1, 2, 17, 10, 18, 19, 12, 13, 14, 15, 16, 20, 3, 5, 21]);
 }
 function renderTool() {
   if (page == 6) return dashboard();

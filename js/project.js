@@ -86,7 +86,10 @@ function edges() {
         }
     }
     if (!baseTemplate)
-      for (let [, n] of json(r).matchAll(/parameters\('resource(\d+)Name'\)/gi))
+      for (let [, n] of json([
+        r["Resource JSON"],
+        r["Properties JSON"],
+      ]).matchAll(/parameters\('resource(\d+)Name'\)/gi))
         if (+n != i + 1 && items[n - 1]) ids.push(n - 1);
     return [...new Set(ids)];
   });
@@ -106,6 +109,8 @@ function removeResource() {
   let n = idx + 1;
   if (edges().some((a, i) => i != idx && a.includes(idx)))
     return toast("Disconnect references to this resource first");
+  for (const r of items)
+    if (r.flows) r.flows = r.flows.filter((f) => f.to !== items[idx].uid);
   items.splice(idx, 1);
   if (!baseTemplate)
     for (let r of items)
@@ -139,7 +144,9 @@ function builderBar() {
     button("Import", "importDialog()") +
     button("Duplicate", "attempt(duplicate)") +
     button("Analyze", "useBuilder()") +
-    button("↓ ZIP", "bundle()", "primary") +
+    (generators[page]
+      ? button(generators[page].name + " ZIP", "generatorZip()", "primary")
+      : button("↓ ZIP", "bundle()", "primary")) +
     "</div>"
   );
 }
@@ -197,7 +204,7 @@ function importProject() {
   if (typeof region != "string" || region.startsWith("[")) region = regions[0];
   if (!regions.includes(region)) regions.push(region);
   dialog.close();
-  go(0);
+  go(generators[page] ? page : 0);
 }
 function exportsForProject() {
   let out = makeArm(),
@@ -281,6 +288,30 @@ resource "azurerm_resource_group_template_deployment" "stack" {
   ].join("\n");
   return out;
 }
+function generatorFiles() {
+  const project = exportsForProject();
+  return Object.fromEntries(
+    [
+      generators[page].file,
+      "template.json",
+      "parameters.json",
+      "Review.txt",
+    ].map((name) => [name, project[name]]),
+  );
+}
+async function generatorZip() {
+  try {
+    const zip = new JSZip();
+    for (const [name, content] of Object.entries(generatorFiles()))
+      zip.file(name, content);
+    blobDownload(
+      "azurekit-" + generators[page].name.toLowerCase() + ".zip",
+      await zip.generateAsync({ type: "blob" }),
+    );
+  } catch (error) {
+    toast(error.message);
+  }
+}
 async function bundle() {
   try {
     let z = new JSZip();
@@ -291,159 +322,6 @@ async function bundle() {
   } catch (e) {
     toast(e.message);
   }
-}
-function diagram(interactive = true) {
-  const graph = edges(),
-    pos = items.map(
-      (r, i) => r.pos || [22 + (i % 3) * 230, 24 + Math.floor(i / 3) * 122],
-    );
-  let width = Math.max(704, ...pos.map((p) => p[0] + 214)),
-    height = Math.max(310, ...pos.map((p) => p[1] + 94));
-  let lines = graph
-    .map((list, i) =>
-      list
-        .map((j) => {
-          let [x, y] = pos[j],
-            [a, b] = pos[i];
-          return (
-            '<path d="M' +
-            (x + 94) +
-            " " +
-            (y + 32) +
-            " L" +
-            (a + 94) +
-            " " +
-            (b + 32) +
-            '" stroke="#5285dd" stroke-width="2" marker-mid="url(#arrow)"/>'.replace(
-              " L",
-              " L" + ((x + a) / 2 + 94) + " " + ((y + b) / 2 + 32) + " L",
-            )
-          );
-        })
-        .join(""),
-    )
-    .join("");
-  return (
-    '<svg xmlns="http://www.w3.org/2000/svg" width="' +
-    width +
-    '" height="' +
-    height +
-    '" viewBox="0 0 ' +
-    width +
-    " " +
-    height +
-    '"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="4" refY="3" orient="auto"><path fill="#5285dd" d="M0 0L6 3L0 6Z"/></marker></defs>' +
-    lines +
-    items
-      .map(
-        (r, i) =>
-          "<g " +
-          (interactive ? 'data-node="' + i + '"' : "") +
-          ' transform="translate(' +
-          pos[i].join(" ") +
-          ')"><rect width="188" height="64" rx="11" fill="#fff" stroke="' +
-          (i == idx ? "#225eea" : "#c2d3ec") +
-          '" stroke-width="2"/><text x="12" y="24" font-family="Arial" font-weight="bold" font-size="13" fill="#174ec4">' +
-          (i + 1) +
-          " · " +
-          esc(r.type.slice(0, 22)) +
-          '</text><text x="12" y="46" font-family="monospace" font-size="12" fill="#374863">' +
-          esc(r.name.slice(0, 22)) +
-          "</text></g>",
-      )
-      .join("") +
-    "</svg>"
-  );
-}
-function designer() {
-  identify();
-  for (let r of items)
-    if (r["Resource JSON"])
-      try {
-        let x = JSON.parse(r["Resource JSON"]);
-        if (typeof x.name == "string") r.name = x.name;
-      } catch {}
-  let r = items[idx];
-  $("#work").innerHTML =
-    '<div class=card><div class="bar">' +
-    button("Add resource", "addNode()", "primary") +
-    "<select id=nodeType draggable=true>" +
-    options(keys, keys[0]) +
-    "</select>" +
-    button("Edit selected", "go(0)") +
-    button("Estimate project", "go(11)") +
-    button("Analyze", "useBuilder()") +
-    button(
-      "SVG",
-      "blobDownload('architecture.svg',new Blob([diagram(false)],{type:'image/svg+xml'}))",
-    ) +
-    button("PNG", "png()") +
-    button("↓ ZIP", "bundle()") +
-    "</div><div id=canvas>" +
-    diagram() +
-    "</div><div class=pad><h2>" +
-    esc(r.name) +
-    " · Deploy after</h2><p>Select prerequisites. Arrows point to dependents. Property references are inferred for generated names. Configure service connections in the builder.</p><div class=row>" +
-    items
-      .map((a, i) =>
-        i == idx
-          ? ""
-          : button(
-              (r.after?.includes(a.uid) ? "✓ " : "+ ") + (i + 1) + " " + a.name,
-              "toggleEdge(" + i + ")",
-            ),
-      )
-      .join("") +
-    "</div></div></div>";
-  let c = $("#canvas");
-  c.ondragover = (e) => e.preventDefault();
-  c.ondrop = (e) => {
-    e.preventDefault();
-    addNode(point(e));
-  };
-  function point(e) {
-    let box = c.firstChild.getBoundingClientRect();
-    return [
-      Math.max(4, Math.round(e.clientX - box.left - 94)),
-      Math.max(4, Math.round(e.clientY - box.top - 32)),
-    ];
-  }
-  c.onpointerdown = (e) => {
-    let g = e.target.closest("g");
-    if (!g) return;
-    idx = +g.dataset.node;
-    c.setPointerCapture(e.pointerId);
-    c.onpointermove = (e) => {
-      let p = (items[idx].pos = point(e));
-      g.setAttribute("transform", "translate(" + p.join(" ") + ")");
-    };
-    c.onpointerup = c.onpointercancel = () => {
-      c.onpointermove = null;
-      designer();
-    };
-  };
-}
-function toggleEdge(i) {
-  let a = (items[idx].after ??= []),
-    u = items[i].uid;
-  if (a.includes(u)) a.splice(a.indexOf(u), 1);
-  else {
-    a.push(u);
-    try {
-      verifyGraph();
-    } catch (e) {
-      a.pop();
-      toast(e.message);
-    }
-  }
-  designer();
-}
-function addNode(pos) {
-  let r = fresh($("#nodeType").value);
-  if (items.some((x) => x.name == r.name)) r.name += items.length + 1;
-  r.pos = pos;
-  idx = items.push(r) - 1;
-  designer();
 }
 function png() {
   let img = new Image();

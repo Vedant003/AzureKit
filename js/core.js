@@ -359,7 +359,9 @@ function arm() {
   let r = items[idx],
     t = types[r.type];
   panel(
-    "Configuration",
+    generators[page]
+      ? generators[page].name + " configuration"
+      : "Configuration",
     builderBar() +
       '<div class="row" style="margin-bottom:17px"><button class="badge" onclick="starters()">' +
       icon(15) +
@@ -378,7 +380,7 @@ function arm() {
         "Resource type",
         r.type,
         keys,
-        "items[idx]={...fresh(this.value),uid:items[idx].uid,pos:items[idx].pos,after:items[idx].after};arm()",
+        "items[idx]={...fresh(this.value),uid:items[idx].uid,pos:items[idx].pos,after:items[idx].after,flows:items[idx].flows,notes:items[idx].notes,monthly:items[idx].monthly};arm()",
       ) +
       (t[0]
         ? field(
@@ -509,7 +511,7 @@ function starter(n) {
   if (n == 3) items = [5, 6, 9].map((i) => fresh(keys[i]));
   dialog.close();
   idx = 0;
-  go(0);
+  go(generators[page] ? page : 0);
 }
 function addResource() {
   items.push(fresh(keys[1]));
@@ -1011,7 +1013,18 @@ function update() {
     status = "Generated locally",
     hint = "";
   try {
-    if (page >= 6) {
+    if (generators[page]) {
+      files = generatorFiles();
+      status =
+        generators[page].name +
+        " · " +
+        items.length +
+        (items.length === 1 ? " resource" : " resources");
+      hint =
+        (files["Review.txt"].startsWith("Complete")
+          ? files["Review.txt"].split("\n")[0] + " • "
+          : "") + generators[page].hint;
+    } else if (page >= 6) {
       files = toolOutput();
       hint = toolHint();
     } else if (!page) {
@@ -1171,8 +1184,8 @@ async function copyCode() {
   }
 }
 function resetPage() {
-  if (page >= 6) return resetTool();
-  if (!page) {
+  if (page >= 6 && !generators[page]) return resetTool();
+  if (!page || generators[page]) {
     baseTemplate = null;
     importValues = {};
     items = [fresh(keys[0])];
@@ -1196,6 +1209,8 @@ function go(p, restore = false) {
     custom = {};
     cmd = 0;
   }
+  if (p === 7 && page !== 7) resetDesigner();
+  if (p !== 7) document.body.classList.remove("widePlan");
   page = p;
   tab = 0;
   $("aside").classList.remove("show");
@@ -1212,7 +1227,8 @@ function go(p, restore = false) {
     .querySelectorAll("nav button")
     .forEach((b, i) => b.classList.toggle("active", i == p));
   $("#save").style.display = p == 5 ? "none" : "";
-  if (p >= 6) renderTool();
+  if (generators[p]) arm();
+  else if (p >= 6) renderTool();
   else if (!p) arm();
   else if (p < 3) commands();
   else if (p == 3)
@@ -1270,12 +1286,12 @@ let choices = [
 function searchAll() {
   modal(
     "Search workspace",
-    '<input id=q placeholder="Find resources, tasks or commands" oninput="matches(this.value)"><div id=results></div>',
+    '<input id=q placeholder="Find resources, tasks or commands" oninput="filterWorkspaceChoices(this.value)"><div id=results></div>',
   );
-  matches("");
+  filterWorkspaceChoices("");
   $("#q").focus();
 }
-function matches(s) {
+function filterWorkspaceChoices(s) {
   $("#results").innerHTML =
     choices
       .map(([x], i) =>
@@ -1333,7 +1349,7 @@ function persist() {
     let name = $("#title").value.trim();
     if (!name) return toast("Enter a name");
     let state =
-      page == 7
+      page == 7 || generators[page]
         ? { project: projectState() }
         : page >= 6
           ? { tool: tools[page] }
@@ -1387,7 +1403,7 @@ function removeItem(i) {
 }
 function openItem(i) {
   let { page: p, state: s } = saved()[i];
-  if (p == 7) restoreProject(s.project);
+  if (p == 7 || generators[p]) restoreProject(s.project);
   else if (p >= 6) tools[p] = s.tool;
   else if (!p) restoreProject(s);
   else if (p < 3) ({ cmd, data, manual, custom, steps = [] } = s);
