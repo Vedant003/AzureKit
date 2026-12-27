@@ -11,6 +11,23 @@ Open **index.html** directly, or run `python3 -m http.server 8080` in this direc
 5. Use Analyze to check syntax, literal credentials, common exposure settings, simple dependencies, tag and naming rules, and API years. These local heuristics can miss issues or flag valid expressions. The year threshold does not check current provider versions.
 6. Download the ZIP and read Review.txt. Keep template.json and parameters.json beside the scripts. The dev, test and prod files adjust generated resource names and environment tags where applicable. Review name length, uniqueness, references and resource group before substituting one for parameters.json. Custom names and IDs stay unchanged.
 
+## Architecture Designer
+
+Click or drag a service from the palette. Select a node to edit its settings, add planning notes or enter a monthly USD estimate. Focus expands the work area. Use Fit to see the whole diagram, drag empty space to pan and use Auto layout to arrange deployment stages.
+
+- Select a prerequisite, choose Dependency and click the resource that should follow it. Solid arrows feed the deployment template. Remove manual links in Deploy after. Edit inferred references in the builder.
+- Select a source, choose Traffic and click its destination. Edit the label on the source. Dashed arrows illustrate intended communication only. Configure actual access, routing and service connections separately.
+- Plan shows stages, missing inputs and the total of manually entered estimates. The plan JSON download includes notes. The deployment template excludes notes and manual prices. Traffic labels appear in diagram exports. Use Save to reopen the editable project.
+- The designer uses [Microsoft Azure architecture icons](https://learn.microsoft.com/azure/architecture/icons/) from the V25 package for architecture diagrams. Microsoft reserves all rights. Use these assets only as permitted by Microsoft.
+
+## Bicep Generator
+
+Choose **Workspace → Bicep Generator** or use Ctrl+K. The live preview opens on main.bicep. Select **Bicep ZIP** and extract all files together. The generated Bicep entry point uses template.json as a local module and reads parameters.json at compile time. Run `bicep build main.bicep` to check the result.
+
+## Terraform Generator
+
+Choose **Workspace → Terraform Generator** or search with Ctrl+K. This view shares the active project with the ARM builder. Edit the resources, review main.tf and choose **Terraform ZIP** to download the configuration with its two JSON inputs and review notes.
+
 ## Validate outside the app
 
 Choose one deployment workflow. The generated CLI and PowerShell scripts show the active context and run validation and what-if for an existing resource group. Deployment is commented out. Inspect code, permissions, subscription, cost and the changes before running anything.
