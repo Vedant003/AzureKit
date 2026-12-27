@@ -1,215 +1,99 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>AzureKit • Admin workspace</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#152442;font:14px Arial,sans-serif}button,input,select,textarea,a{font:inherit;color:inherit}button,a{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;cursor:pointer;background:none;border:0;border-radius:8px;padding:10px 13px;font-weight:500}button:hover,a:hover{background:#e9effb;color:#2057d6}svg{width:18px;height:18px;flex:none}aside{position:fixed;inset:0 auto 0 0;background:white;width:225px;border-right:1px solid #dee5ef;padding:0 15px;display:flex;flex-direction:column;overflow:auto}.brand,header{height:69px;display:flex;align-items:center;gap:11px;flex:none}.brand{font-size:23px;font-weight:bold;letter-spacing:-1px;padding-left:10px}.brand svg{width:34px;height:36px}nav button,aside a{justify-content:start;width:100%;height:43px;color:#52617a;gap:12px;margin:2px 0}small{display:block;font-size:10px;font-weight:bold;letter-spacing:1.5px;color:#7b8aa3;margin:30px 14px 11px}.active{background:#eaf1ff;color:#205eea;font-weight:bold}.bottom{margin-top:auto;border-top:1px solid #edf0f6;padding:16px 0;color:#62728c;font-size:13px}main{margin-left:225px}header{background:white;border-bottom:1px solid #dee5ef;padding:0 3%;font-size:13px}header span,p,.muted{color:#687892}.push{margin-left:auto}.btn,input,select,textarea{background:white;border:1px solid #d8dfeb;border-radius:8px;padding:10px 12px;box-shadow:0 1px 2px #14254f08}.primary{background:#245fee;color:white;border:1px solid #245fee}.primary:hover{background:#154bd7;color:white}article{max-width:1550px;margin:auto;padding:0 3% 40px}.hero{position:relative;display:flex;align-items:center;min-height:141px;overflow:hidden}.hero div{z-index:1}.hero svg{position:absolute;right:1%;width:310px;height:135px}h1{font-size:31px;letter-spacing:-1.1px;margin:0 0 9px}p{line-height:1.55;margin:5px 0}h2{font-size:16px;margin:0;letter-spacing:-.3px}.grid{display:grid;grid-template-columns:minmax(360px, .89fr) minmax(420px,1.25fr);gap:21px;align-items:start}.card,.code{border-radius:14px;border:1px solid #dee4ee;background:white;overflow:hidden;box-shadow:0 3px 8px #10234805}.bar,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar{padding:15px 20px;border-bottom:1px solid #e4e9f2;min-height:63px}.bar>svg{color:#2462ed}.bar button{font-size:13px;padding:6px 8px}.pad{padding:20px}label{display:block;font-size:13px;font-weight:600;margin-bottom:17px}input,select,textarea{display:block;margin-top:8px;width:100%;font-size:14px;font-weight:400;outline-color:#235ee7;height:41px}textarea{height:220px;font:13px monospace;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.section{border-top:1px solid #e4e9f2;padding-top:18px;margin:4px 0 17px;font-weight:bold}.code{background:#101b30;color:#dde6f7;border-color:#182339}.code .bar,.tabs{border-bottom:1px solid #2a374e}.code button{color:#c0cee5}.code button:hover{background:#293954}.code .bar>svg{color:#8bb2ff}.tabs{display:flex;padding:0 12px;overflow:auto;background:#152139}.tabs button{border-radius:0;padding:14px 12px;font-size:13px;white-space:nowrap}.tabs .on{border-bottom:2px solid #6296ff;color:white}pre{margin:0;padding:17px 0;height:clamp(400px,56vh,720px);overflow:auto;font:13px/1.8 'Liberation Mono',monospace;tab-size:2}pre div{width:max-content;padding-right:18px}pre span{display:inline-block;width:46px;text-align:right;padding-right:17px;color:#7285a5;user-select:none}b.k{color:#83caff}b.v{color:#a2e3bf}pre b{font-weight:400}pre em{color:#f6b98d;font-style:normal}.foot{padding:12px 18px;background:#17243c;font-size:12px;color:#9cadc9}.dot{width:7px;height:7px;background:#30ce99;border-radius:50%}.warn{color:#fcb685}.wide{width:100%}.note{margin:14px 0;font-size:13px;line-height:1.6;color:#61718a}.badge{background:#eaf2ff;color:#215dd5;padding:5px 9px;border-radius:6px;font-size:12px}.stack>*+*{margin-top:14px}.pick{width:100%;text-align:left;justify-content:start;overflow-wrap:anywhere}.full{position:fixed;inset:12px;z-index:9;display:flex;flex-direction:column}.full pre{flex:1}#toast{position:fixed;bottom:25px;left:50%;background:#224aa5;color:white;padding:14px;border-radius:10px;z-index:12}dialog{border:0;border-radius:14px;width:min(550px,94vw);color:inherit}dialog::backdrop{background:#09163270}#menu{display:none}a svg:last-child{margin-left:auto;width:15px}code{overflow-wrap:anywhere}button:disabled{opacity:.45;cursor:default}
-@media(max-width:1080px){aside{display:none;z-index:8;box-shadow:10px 0 30px #20376222}aside.show{display:flex}main{margin:0}#menu{display:flex}}@media(max-width:850px){.grid{grid-template-columns:100%}.hero svg{opacity:.25}.hero{min-height:125px}.pad,.bar{padding:15px}header span,header strong,.hero svg{display:none}h1{font-size:26px}.two{grid-template-columns:1fr 1fr}.two>*{min-width:0}header{gap:5px}.btn,.primary{font-size:13px}.tabs button{padding:13px 9px}}
-</style>
-<aside><div class=brand><svg viewBox="0 0 36 36"><path fill="#225eea" d="M1 30 13 5H24L12 30Z"/><path fill="#55a6ff" d="M15 5H24L35 30H25Z"/><path fill="#1745b8" d="M11 20H26L35 30H23Z"/></svg>AzureKit</div><nav></nav><div class=bottom id=links></div></aside>
-<main><header><button id=menu onclick="document.querySelector('aside').classList.toggle('show')">☰</button><span>Workspace　 / </span><strong id=crumb></strong><button class="push btn" onclick="searchAll()" id=search></button><button class=primary onclick="saveItem()" id=save></button></header>
-<article><div class=hero><div><h1></h1><p id=desc></p></div>
-<svg viewBox="0 0 310 135" aria-hidden="true"><defs><pattern id=d width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#cad9f1"/></pattern><linearGradient id=g x2="1" y2="1"><stop stop-color="#88ceff"/><stop offset="1" stop-color="#3778ff"/></linearGradient><g id=c><path fill="#2258de" d="M0 0 45 23V39L0 16Z"/><path fill="#163eae" d="M45 23 90 0V16L45 39Z"/><path fill="url(#g)" stroke="#bfdcff" d="M0 0 45-23 90 0 45 23Z"/></g></defs><rect width="310" height="135" fill="url(#d)"/><path fill="none" stroke="#89afff" d="M10 86 65 58 150 98 262 41H300M34 31 159 94 216 65 285 100M101 118 212 61"/><g fill="#407cff"><circle cx="10" cy="86" r="3"/><circle cx="285" cy="100" r="3"/><circle cx="101" cy="118" r="3"/></g><use href="#c" transform="translate(42 49) scale(.45)"/><use href="#c" transform="translate(230 40) scale(.52)"/><use href="#c" x="111" y="78"/><use href="#c" x="111" y="57"/><use href="#c" x="111" y="36"/><path stroke="white" fill="none" stroke-width="2.5" d="M150 30 138 34 148 41M165 32 175 38 162 42M161 28 152 44"/></svg></div>
-<div id=work></div></article></main><dialog></dialog><div hidden id=toast></div>
-<script>
-const $=q=>document.querySelector(q), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),json=x=>JSON.stringify(x,null,2)
-const paths=['M8 3H4V21H8 M16 3H20V21H16 M10 9L7 12L10 15 M14 9L17 12L14 15','M3 5L10 12L3 19 M12 19H21','M3 5H21L18 19H1Z M7 9L11 12L6 15 M12 15H16','M9 2H15V8H9Z M2 16H8V22H2Z M16 16H22V22H16Z M12 8V12H5V16 M12 12H19V16','M12 2L21 6V12Q20 18 12 22Q4 18 3 12V6Z M8 12L11 15L16 9','M5 3H19V22L12 17L5 22Z','M14 3H21V10 M21 3L11 13 M11 5H4V20H19V13','M10 3A7 7 0 1 0 10.1 3 M15 15L21 21','M8 8H21V21H8Z M4 16H3V3H16V5','M12 3V16 M6 10L12 16L18 10 M3 16V21H21V16','M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15','M3 7H21 M3 17H21 M8 4V10 M16 14V20','M8 6L2 12L8 18 M16 6L22 12L16 18 M14 3L10 21','M4 10A8 8 0 1 1 5 17 M4 4V10H10','M12 5V19 M5 12H19','M3 6H11L13 8H21V20H3Z']
-const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'
-const titles=['ARM Template Builder','Azure CLI','PowerShell','Subnet Calculator','Template Checker','Saved Items'],learn='https://learn.microsoft.com/en-us/'
-$('nav').innerHTML=titles.map((x,i)=>(i==0?'<small>GENERATORS</small>':i==3?'<small>UTILITIES</small>':i==5?'<small>LIBRARY</small>':'')+'<button onclick="go('+i+')">'+icon(i)+(i?x:'ARM Templates')+'</button>').join('')
-$('#links').innerHTML=[['Azure Portal','https://portal.azure.com'],['Cloud Shell','https://shell.azure.com'],['Microsoft Learn',learn+'azure/']].map(([x,u])=>'<a target=_blank rel=noopener href="'+u+'">'+x+icon(6)+'</a>').join('')
-$('#search').innerHTML=icon(7)+'Search　Ctrl K'
-$('#save').innerHTML=icon(5)+'Save'
-let page=0,tab=0,items=[],idx=0,files={},data={},cmd=0,custom={},timer
-function toast(s){$('#toast').hidden=false;$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,2300)}
-const regions='centralindia southindia westindia eastus eastus2 westus westus2 westus3 centralus northeurope westeurope uksouth southeastasia eastasia japaneast australiaeast canadacentral francecentral germanywestcentral brazilsouth'.split(' ')
-const types={
-'Storage account':['Microsoft.Storage/storageAccounts','2023-05-01','stazurekit01',{'Replication':['Standard_LRS','Standard_GRS','Standard_ZRS','Standard_RAGRS','Standard_GZRS'],'Access tier':['Hot','Cool'],'Public network access':['Disabled','Enabled']},v=>({kind:'StorageV2',sku:{name:v.Replication},properties:{accessTier:v['Access tier'],supportsHttpsTrafficOnly:true,minimumTlsVersion:'TLS1_2',allowBlobPublicAccess:false,publicNetworkAccess:v['Public network access']}})],
-'Virtual network':['Microsoft.Network/virtualNetworks','2023-11-01','vnet-core',{'Address space':'10.0.0.0/16','Subnet name':'default','Subnet prefix':'10.0.1.0/24'},v=>({properties:{addressSpace:{addressPrefixes:[v['Address space']]},subnets:[{name:v['Subnet name'],properties:{addressPrefix:v['Subnet prefix']}}]}})],
-'Network security group':['Microsoft.Network/networkSecurityGroups','2023-11-01','nsg-app',{},()=>({properties:{securityRules:[]}})],
-'Public IP address':['Microsoft.Network/publicIPAddresses','2023-11-01','pip-app',{},()=>({sku:{name:'Standard'},properties:{publicIPAllocationMethod:'Static'}})],
-'Route table':['Microsoft.Network/routeTables','2023-11-01','rt-core',{},()=>({properties:{routes:[]}})],
-'Key vault':['Microsoft.KeyVault/vaults','2023-07-01','kv-azurekit01',{},()=>({properties:{tenantId:'[subscription().tenantId]',sku:{family:'A',name:'standard'},enableRbacAuthorization:true,enableSoftDelete:true,publicNetworkAccess:'Disabled',accessPolicies:[]}})],
-'Managed identity':['Microsoft.ManagedIdentity/userAssignedIdentities','2023-01-31','id-app',{},()=>({})],
-'Managed disk':['Microsoft.Compute/disks','2023-10-02','disk-data',{'Disk size (GiB)':'64',SKU:['StandardSSD_LRS','Premium_LRS','Standard_LRS']},v=>({sku:{name:v.SKU},properties:{diskSizeGB:+v['Disk size (GiB)'],creationData:{createOption:'Empty'}}})],
-'Container registry':['Microsoft.ContainerRegistry/registries','2023-07-01','acrazurekit01',{SKU:['Basic','Standard','Premium']},v=>({sku:{name:v.SKU},properties:{adminUserEnabled:false}})],
-'Log Analytics workspace':['Microsoft.OperationalInsights/workspaces','2022-10-01','law-app',{'Retention days':'30'},v=>({properties:{sku:{name:'PerGB2018'},retentionInDays:+v['Retention days']}})],
-'App Service plan':['Microsoft.Web/serverfarms','2023-12-01','plan-app',{Size:['B1','B2','B3']},v=>({sku:{name:v.Size,tier:'Basic',capacity:1},properties:{reserved:true},kind:'linux'})],
-'Linux virtual machine':['Microsoft.Compute/virtualMachines','2023-09-01','vm-app',{'Existing unused NIC resource ID':'','Admin username':'azureuser','SSH public key':'',Size:['Standard_B2s','Standard_D2s_v5']},v=>({properties:{hardwareProfile:{vmSize:v.Size},storageProfile:{imageReference:{publisher:'Canonical',offer:'0001-com-ubuntu-server-jammy',sku:'22_04-lts-gen2',version:'latest'},osDisk:{createOption:'FromImage',managedDisk:{storageAccountType:'StandardSSD_LRS'}}},osProfile:{computerName:v.name,adminUsername:v['Admin username'],linuxConfiguration:{disablePasswordAuthentication:true,ssh:{publicKeys:[{path:'/home/'+v['Admin username']+'/.ssh/authorized_keys',keyData:v['SSH public key']}]}}},networkProfile:{networkInterfaces:[{id:v['Existing unused NIC resource ID']}]}}})],
-'Custom ARM resource':['','','',{'Resource JSON':'{\n  "type": "",\n  "apiVersion": "",\n  "name": "",\n  "properties": {}\n}'},v=>JSON.parse(v['Resource JSON'])]
-}
-const keys=Object.keys(types),fresh=t=>({type:t,name:types[t][2],...Object.fromEntries(Object.entries(types[t][3]).map(([k,v])=>[k,Array.isArray(v)?v[0]:v]))})
-let group='rg-azurekit-dev',region=regions[0],tags='environment=dev'
-const options=(a,x)=>a.map((v,i)=>'<option '+(v===x||i===x?'selected':'')+'>'+esc(v)+'</option>').join('')
-function field(k,v,a,change,area=false){return '<label>'+esc(k)+(a?'<select onchange="'+change+'">'+options(a,v)+'</select>':area?'<textarea spellcheck=false oninput="'+change+'">'+esc(v)+'</textarea>':'<input autocomplete=off value="'+esc(v)+'" oninput="'+change+'">')+'</label>'}
-const link=(s,url)=>'<a target=_blank rel=noopener href="'+url+'">'+s+icon(6)+'</a>'
-function panel(title,html){$('#work').innerHTML='<div class=grid><div class=card><div class=bar>'+icon(11)+'<h2>'+title+'</h2><button class="push muted" onclick="resetPage()">'+icon(13)+'Reset</button></div><div class=pad>'+html+'</div></div><div><div class=code><div class=bar>'+icon(12)+'<h2>Live preview</h2><button class=push title="Copy" onclick="copyCode()">'+icon(8)+'Copy</button><button title="Download" onclick="download()">'+icon(9)+'</button><button title="Expand" onclick="this.closest(\'.code\').classList.toggle(\'full\')">'+icon(10)+'</button></div><div class=tabs></div><pre></pre><div class="foot row"></div></div><div class=note id=hint></div></div></div>';update()}
-function arm(){
-let r=items[idx],t=types[r.type]
-panel('Configuration','<div class="row" style="margin-bottom:17px"><button class="badge" onclick="starters()">'+icon(15)+'Starter templates</button><button class="push badge" onclick="addResource()">'+icon(14)+'Resource</button></div>'+(items.length>1?field('Editing resource',idx,items.map((v,i)=>(i+1)+' · '+v.type),'idx=this.selectedIndex;arm()'):'')+field('Resource type',r.type,keys,'items[idx]=fresh(this.value);arm()')+(t[0]?field('Resource name',r.name,null,'items[idx].name=this.value;update()'):'')+
-field('Resource group',group,null,'group=this.value;update()')+field('Location',region,regions,'region=this.value;update()')+
-'<div class=section>'+esc(r.type)+' settings</div>'+Object.entries(t[3]).map(([k,v])=>field(k,r[k],Array.isArray(v)?v:null,"items[idx]['"+k+"']=this.value;update()",k=='Resource JSON')).join('')+field('Tags (key=value, comma separated)',tags,null,'tags=this.value;update()')+'<div class=row><button class="btn" onclick="addResource()">'+icon(14)+'Add resource</button>'+(items.length>1?'<button onclick="items.splice(idx,1);idx=0;arm()">Remove</button>':'')+'</div>')}
-function starters(){
-modal('Starter templates','<p class=note>Choosing a starter replaces the current builder resources. Save any work you want to keep first.</p>'+['Linux App Service + hosting plan','Virtual network + subnet security group','Storage account + private blob container','Key vault + managed identity + logs'].map((v,i)=>'<button class=pick onclick="starter('+i+')">'+icon(12)+v+'</button>').join(''))
-}
-function starter(n){
-let customResource=x=>({...fresh(keys[12]),'Resource JSON':json(x)})
-let ref=(type,k)=>"[resourceId('"+type+"', parameters('resource"+k+"Name'))]"
-let location="[parameters('location')]"
-if(n==0){
-let plan=ref(types[keys[10]][0],1)
-items=[fresh(keys[10]),customResource({type:'Microsoft.Web/sites',apiVersion:'2023-12-01',name:'app-azurekit-replace-me',kind:'app,linux',location,dependsOn:[plan],properties:{serverFarmId:plan,httpsOnly:true,siteConfig:{minTlsVersion:'1.2',ftpsState:'Disabled'}}})]
-}
-if(n==1){
-let nsg=ref(types[keys[2]][0],1)
-items=[fresh(keys[2]),customResource({type:types[keys[1]][0],apiVersion:'2023-11-01',name:'vnet-core',location,dependsOn:[nsg],properties:{addressSpace:{addressPrefixes:['10.0.0.0/16']},subnets:[{name:'default',properties:{addressPrefix:'10.0.1.0/24',networkSecurityGroup:{id:nsg}}}]}})]
-}
-if(n==2)items=[fresh(keys[0]),customResource({type:'Microsoft.Storage/storageAccounts/blobServices/containers',apiVersion:'2023-05-01',name:"[concat(parameters('resource1Name'), '/default/data')]",dependsOn:[ref(types[keys[0]][0],1)],properties:{publicAccess:'None'}})]
-if(n==3)items=[5,6,9].map(i=>fresh(keys[i]))
-dialog.close();idx=0;go(0)
-}
-function addResource(){items.push(fresh(keys[1]));idx=items.length-1;arm()}
-function check(ok,msg){if(!ok)throw Error(msg)}
-function subnet(s){
-let m=s.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/)
-check(m&&+m[5]<=32&&m.slice(1,5).every(n=>+n<256&&String(+n)==n),'Enter IPv4 CIDR such as 10.0.1.0/24')
-let n=m.slice(1,5).reduce((a,b)=>a*256+ +b,0),size=2**(32-m[5]),start=Math.floor(n/size)*size,end=start+size-1
-return {start,end,size,n}}
-const ip=n=>[24,16,8,0].map(i=>(n>>>i)&255).join('.')
-function makeArm(){
-check(/^[\w.()-]{1,90}$/.test(group)&&!group.endsWith('.'),'Check the resource group name')
-let tagMap=Object.fromEntries(tags.split(',').filter(x=>x.trim()).map(x=>{let i=x.indexOf('=');check(i>0&&x.slice(0,i).trim(),'Use key=value for each tag');return [x.slice(0,i).trim(),x.slice(i+1).trim()]}))
-let parameters={location:{type:"string",defaultValue:region}},values={location:{value:region}};let seen=new Set(),resources=items.map((r,i)=>{
-let [type,apiVersion,,,build]=types[r.type],x=build(r)
-if(type){
-check(/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(r.name),'Check name for resource '+(i+1))
-if(r.type==keys[0])check(/^[a-z0-9]{3,24}$/.test(r.name),'Storage names need 3–24 lowercase letters or digits')
-if(r.type==keys[1]){let a=subnet(r['Address space']),b=subnet(r['Subnet prefix']);check(a.n==a.start&&b.n==b.start&&b.start>=a.start&&b.end<=a.end&&b.size>=8&&r['Subnet name'],'Use aligned networks and a named subnet within the VNet with at least 8 addresses')}
-if(r.type==keys[5])check(/^[a-z][a-z0-9-]{1,22}[a-z0-9]$/i.test(r.name)&&!r.name.includes('--'),'Check Key Vault name')
-if(r.type==keys[8])check(/^[a-z0-9]{5,50}$/i.test(r.name),'Registry names need 5–50 letters or digits')
-if(r.type==keys[7])check(Number.isInteger(x.properties.diskSizeGB)&&x.properties.diskSizeGB>0,'Enter a positive whole disk size')
-if(r.type==keys[9])check(Number.isInteger(x.properties.retentionInDays)&&x.properties.retentionInDays>=30&&x.properties.retentionInDays<=730,'Use 30–730 days')
-if(r.type==keys[11])check(/^\/subscriptions\/.+\/networkInterfaces\/[^/]+$/i.test(r['Existing unused NIC resource ID'])&&/^ssh-(rsa|ed25519) /.test(r['SSH public key'])&&/^[a-z][a-z0-9_-]+$/.test(r['Admin username']),'Enter an existing NIC ID and valid username and SSH public key')
-x={type,apiVersion,name:r.name,location:"[parameters('location')]",tags:tagMap,...x}}
-check(x?.name&&x.type&&x.apiVersion,'Resource needs name, type and apiVersion')
-let id=(x.type+'/'+x.name).toLowerCase();check(!seen.has(id),'Duplicate resource '+x.name);seen.add(id)
-if(type){
-let k='resource'+(i+1)+'Name'
-parameters[k]={type:'string',defaultValue:r.name,metadata:{description:r.type+' name'}}
-values[k]={value:r.name}
-x.name="[parameters('"+k+"')]"
-if(r.type==keys[11])x.properties.osProfile.computerName=x.name
-}
-return x})
-let schema='https://schema.management.azure.com/schemas/',contentVersion='1.0.0.0',base=" --resource-group '"+group+"' --template-file template.json --parameters @parameters.json",ps=" -ResourceGroupName '"+group+"' -TemplateFile ./template.json -TemplateParameterFile ./parameters.json"
-for(let x of resources)for(let match of json(x).matchAll(/parameters\('([^']+)'\)/gi))check(Object.hasOwn(parameters,match[1]),'Missing parameter '+match[1]+'. Check resource dependencies.')
-return {'template.json':json({$schema:schema+'2019-04-01/deploymentTemplate.json#',contentVersion,parameters,resources}),'parameters.json':json({$schema:schema+'2019-04-01/deploymentParameters.json#',contentVersion,parameters:values}),'Azure CLI':"# Bash • Existing resource group\naz account show\naz deployment group validate"+base+"\naz deployment group what-if"+base+"\n\n# After review, uncomment to deploy\n# az deployment group create"+base,'PowerShell':"Get-AzContext\nTest-AzResourceGroupDeployment"+ps+"\nNew-AzResourceGroupDeployment"+ps+" -WhatIf\n\n# After review, uncomment to deploy\n# New-AzResourceGroupDeployment"+ps}}
-const catalog=[[],[]]
-function pair(title,a,b){catalog[0].push([title,'az '+a]);catalog[1].push([title,b])}
-pair('Sign in','login','Connect-AzAccount')
-pair('List subscriptions','account list','Get-AzSubscription')
-pair('Current subscription','account show','Get-AzContext')
-pair('Select subscription','account set --subscription {Subscription}','Set-AzContext -Subscription {Subscription}')
-pair('List locations','account list-locations','Get-AzLocation')
-pair('List resource groups','group list','Get-AzResourceGroup')
-pair('Create resource group','group create --name {Group} --location {Location}','New-AzResourceGroup -Name {Group} -Location {Location}')
-pair('Show resource group','group show --name {Group}','Get-AzResourceGroup -Name {Group}')
-const rg=' --resource-group {Group}',pg=' -ResourceGroupName {Group}',nm=' --name {Name}',pn=' -Name {Name}',loc=' --location {Location}',pl=' -Location {Location}'
-for(let [title,a,b,c='Name'] of [
-['virtual machine','vm','VM'],['virtual network','network vnet','VirtualNetwork'],['network security group','network nsg','NetworkSecurityGroup'],['public IP','network public-ip','PublicIpAddress'],['network interface','network nic','NetworkInterface'],['route table','network route-table','RouteTable'],['load balancer','network lb','LoadBalancer'],['application gateway','network application-gateway','ApplicationGateway'],['managed disk','disk','Disk','DiskName'],['snapshot','snapshot','Snapshot','SnapshotName'],['storage account','storage account','StorageAccount'],['key vault','keyvault','KeyVault','VaultName'],['web app','webapp','WebApp'],['App Service plan','appservice plan','AppServicePlan'],['AKS cluster','aks','AksCluster'],['container registry','acr','ContainerRegistry'],['Log Analytics workspace','monitor log-analytics workspace','OperationalInsightsWorkspace'],['SQL server','sql server','SqlServer','ServerName'],['managed identity','identity','UserAssignedIdentity'],['DNS zone','network dns zone','DnsZone'],['private endpoint','network private-endpoint','PrivateEndpoint'],['recovery services vault','backup vault','RecoveryServicesVault']]){
-pair('List '+title+'s',a+' list'+rg,'Get-Az'+b+pg)
-pair('Show '+title,a+' show'+rg+nm,'Get-Az'+b+pg+' -'+c+' {Name}')}
-for(let [a,b] of [['start','Start'],['restart','Restart'],['deallocate','Stop']])pair(b+' VM'+(a=='deallocate'?' and deallocate':''),'vm '+a+rg+nm,b+'-AzVM'+pg+pn)
-for(let a of ['Start','Restart','Stop'])pair(a+' web app','webapp '+a.toLowerCase()+rg+nm,a+'-AzWebApp'+pg+pn)
-pair('Create virtual network','network vnet create'+rg+nm+loc+' --address-prefixes {CIDR}','New-AzVirtualNetwork'+pg+pn+pl+' -AddressPrefix {CIDR}')
-pair('Create storage account','storage account create'+rg+nm+loc+' --sku Standard_LRS --kind StorageV2 --allow-blob-public-access false','New-AzStorageAccount'+pg+pn+pl+' -SkuName Standard_LRS -Kind StorageV2 -AllowBlobPublicAccess $false')
-pair('Create network security group','network nsg create'+rg+nm+loc,'New-AzNetworkSecurityGroup'+pg+pn+pl)
-pair('List resources','resource list'+rg,'Get-AzResource'+pg)
-pair('List role assignments','role assignment list --scope {Scope}','Get-AzRoleAssignment -Scope {Scope}')
-pair('List role definitions','role definition list','Get-AzRoleDefinition')
-pair('List policy assignments','policy assignment list --scope {Scope}','Get-AzPolicyAssignment -Scope {Scope}')
-pair('List activity logs','monitor activity-log list'+rg,'Get-AzActivityLog'+pg)
-pair('List deployments','deployment group list'+rg,'Get-AzResourceGroupDeployment'+pg)
-pair('List resource locks','lock list'+rg,'Get-AzResourceLock'+pg)
-pair('List VM sizes','vm list-sizes'+loc,'Get-AzVMSize'+pl)
-pair('List Entra users','ad user list','Get-AzADUser')
-pair('List Entra groups','ad group list','Get-AzADGroup')
-pair('List resource providers','provider list','Get-AzResourceProvider -ListAvailable')
-let help='',manual='',cidr='10.0.1.0/24',raw='',result=''
-const current=()=>catalog[page-1][cmd]?.[1]||''
-function commands(){
-let ps=page==2,list=catalog[page-1],entry=current()
-panel(ps?'PowerShell command':'Azure CLI command',field('Task',cmd<0?list.length:cmd,[...list.map(x=>x[0]),'Custom command / paste help'],'cmd=this.selectedIndex==catalog[page-1].length?-1:this.selectedIndex;data={};commands()')+
-(cmd<0?field('Command name',manual,null,'manual=this.value;update()')+field('Paste help or syntax (optional)',help,null,'help=this.value',true)+'<button class=btn onclick="parseHelp()">Extract options</button><p class=note>Paste '+(ps?'Get-Help Verb-AzNoun -Syntax':'az … --help')+'. Review the options and required values. Use the arguments box for switches and arrays.</p>'+Object.keys(custom).map((k,i)=>field(k+' (optional)',custom[k],null,'custom[Object.keys(custom)['+i+']]=this.value;update()')).join(''):
-[...entry.matchAll(/\{(\w+)\}/g)].map(([,k])=>field(k=='Group'?'Resource group':k,data[k]??=(k=='Group'?group:k=='Location'?region:k=='CIDR'?'10.0.0.0/16':''),null,'data.'+k+'=this.value;update()')).join(''))+
-field('Additional arguments (raw syntax)',data.extra||'',null,'data.extra=this.value;update()')+'<button class="btn wide" onclick="cmd=-1;data={};commands()">'+icon(14)+'Custom command</button><p class=note>Use trusted arguments only. Never paste credentials. Review commands before running in your selected subscription.</p>'+link('Microsoft command reference',learn+(ps?'powershell/azure/':'cli/azure/reference-index')))}
-function parseHelp(){
-let ps=page==2,found=help.match(ps?/\b[A-Za-z]+-Az[\w]+/i:/\baz(?: [a-z0-9-]+)+/),flags=help.match(ps?/(?<![\w-])-[A-Z][\w-]*/gi:/--[a-z][a-z0-9-]*/gi)
-if(found)manual=found[0].trim()
-custom=Object.fromEntries((flags||[]).map(k=>[k,'']))
-commands();toast(Object.keys(custom).length+' options found • verify against help')}
-function makeCommand(){
-let ps=page==2,q=v=>"'"+v.replaceAll("'",ps?"''":"'\\''")+"'"
-let line=cmd<0?manual.trim()+Object.entries(custom).filter(([k,v])=>v).map(([k,v])=>' '+k+' '+q(v)).join(''):current().replace(/\{(\w+)\}/g,(_,k)=>data[k]?q(data[k]):'<'+k+'>')
-if(cmd<0)check((ps?/^[a-z]+-Az\w+$/i:/^az( [\w-]+)+$/).test(manual.trim()),ps?'Enter a cmdlet such as Get-AzVM':'Enter a command such as az vm list')
-return {[ps?'command.ps1':'command.sh']:line+(data.extra?' '+data.extra:'')}}
-function validate(){
-try{let x=JSON.parse(raw),e=[]
-if(!x?.$schema)e.push('Missing $schema')
-if(!x?.contentVersion)e.push('Missing contentVersion')
-if(!Array.isArray(x?.resources))e.push('Expected a classic ARM resources array')
-else {let seen=new Set();x.resources.forEach((r,i)=>{for(let k of ['name','type','apiVersion'])if(!r?.[k])e.push('Resource '+(i+1)+' missing '+k)
-let id=(r?.type+'/'+r?.name).toLowerCase();if(seen.has(id))e.push('Duplicate '+id);seen.add(id)})}
-result=e.join('\n')||'Basic structure passed\n'+x.resources.length+' resources\n\nNext run Azure validation and what-if.'}catch(e){result=e.message}}
-function update(){
-let error='',status='Generated locally',hint=''
-try{
-if(!page){files=makeArm();status=items.length+' resource'+(items.length>1?'s':'')+' · JSON generated';hint='Download both JSON files to the same folder. Verify unique names, costs, regional availability and access settings. Run validation and what-if before deploying. Custom resources keep their own tags and location. Review dependencies after changing or removing resources.'}
-else if(page<3){files=makeCommand();status=Object.values(files)[0].match(/<\w+>/)?'Fill in placeholders':'Review before running';hint='Generated for '+(page==1?'Bash with Azure CLI':'PowerShell with the Az modules')+'. Commands never execute here.'}
-else if(page==3){
-let {start,end,size}=subnet(cidr)
-files={'subnet.txt':'Network         '+ip(start)+'/'+cidr.split('/')[1]+'\nSubnet mask     '+ip(2**32-size)+'\nLast address    '+ip(end)+'\nTotal addresses '+size+'\n\n'+(size<8?'Too small for an Azure IPv4 subnet':'Azure usable    '+(size-5)+'\nFirst usable    '+ip(start+4)+'\nLast usable     '+ip(end-1))}
-hint='Standard Azure IPv4 subnets reserve the first four addresses and the last address. Individual services may need larger subnets.'}
-else {validate();files={'Checks':result,'template.json':raw};hint='Local structural checks for classic ARM JSON only. Provider schemas, expressions and permissions require Azure validation.'}
-}catch(e){error=e.message;files={'Input required':error}}
-let names=Object.keys(files)
-if(!error&&tab>=names.length)tab=0
-let selected=error?0:tab,body=Object.values(files)[selected]
-$('.tabs').innerHTML=names.map((x,i)=>'<button class="'+(i==selected?'on':'')+'" onclick="tab='+i+';update()">'+x+'</button>').join('')
-$('pre').innerHTML=body.split('\n').map((l,i)=>'<div><span>'+(i+1)+'</span>'+l.split(/("(?:[^"\\]|\\.)*")/g).map((s,j,a)=>j%2?'<b class="'+(a[j+1]?.startsWith(':')?'k':'v')+'">'+esc(s)+'</b>':esc(s).replace(/\b(true|false|null)\b/g,'<em>$1</em>')).join('')+'</div>').join('')
-$('.foot').innerHTML='<i class=dot style="background:'+(error?'orange':'')+'"></i>'+ (error?'Check inputs':status)+'<span class=push>'+body.split('\n').length+' lines</span>'
-$('#hint').textContent=hint
-if(!page&&items.length>1)$('#hint').textContent+=' This template contains '+items.map(x=>x.type).join(', ')+'. Use Editing resource to configure each one.'
-if(!page&&items[idx].type==keys[12])$('#hint').textContent+=' Edit custom JSON directly. Use unique service names.'
-$('.code button[title=Download]').disabled=!!error
-$('.code button[title=Copy]').disabled=!!error
-}
-function download(){let name=Object.keys(files)[tab],a=document.createElement('a');a.download=({'Azure CLI':'deploy.sh','PowerShell':'deploy.ps1','Checks':'checks.txt'})[name]||name;a.href=URL.createObjectURL(new Blob([files[name]],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-async function copyCode(){let s=Object.values(files)[tab];try{await navigator.clipboard.writeText(s);toast('Copied')}catch{let t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();toast(document.execCommand('copy')?'Copied':'Clipboard unavailable');t.remove()}}
-function resetPage(){if(!page){items=[fresh(keys[0])];region=regions[0];tags='environment=dev';group='rg-azurekit-dev';idx=0}else if(page<3){cmd=0;data={};manual=help='';custom={}}else if(page==3)cidr='10.0.1.0/24';else raw='';go(page)}
-function go(p,restore=false){
-if(!restore&&page!=p&&p>0&&p<3){data={};manual=help='';custom={};cmd=0}
-page=p;tab=0;$('aside').classList.remove('show');$('h1').textContent=$('#crumb').textContent=titles[p];$('#desc').textContent=['Configure Azure resources and generate ARM template JSON.','Build Bash commands for Azure CLI.','Build scripts with Azure PowerShell cmdlets.','Plan IPv4 address ranges for Azure virtual networks.','Check syntax and required fields before Azure validation.','Saved in this browser on this device.'][p]
-document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i==p))
-$('#save').style.display=p==5?'none':''
-if(!p)arm();else if(p<3)commands();else if(p==3)panel('IPv4 network',field('Address / prefix',cidr,null,'cidr=this.value.trim();update()'))
-else if(p==4)panel('ARM JSON',field('Paste template',raw,null,'raw=this.value;update()',true)+'<button class=btn onclick="useBuilder()">Load from builder</button><button onclick="formatJSON()">Format JSON</button>')
-else library()
-window.scrollTo(0,0)}
-function useBuilder(){try{raw=makeArm()['template.json'];go(4)}catch(e){toast(e.message)}}
-function formatJSON(){try{raw=json(JSON.parse(raw));go(4)}catch(e){toast('Fix JSON first')}}
-const dialog=$('dialog')
-function modal(title,html){dialog.innerHTML='<div class=row><h2>'+title+'</h2><button class=push onclick="dialog.close()">✕</button></div>'+html;dialog.showModal()}
-let choices=[...titles.map((x,i)=>[x,i]),...keys.map((x,i)=>['ARM · '+x,0,i]),...catalog.flatMap((c,i)=>c.map(([x,v],j)=>[titles[i+1]+' · '+x+' · '+v.split(/ -/)[0],i+1,j]))]
-function searchAll(){modal('Search workspace','<input id=q placeholder="Find resources, tasks or commands" oninput="matches(this.value)"><div id=results></div>');matches('');$('#q').focus()}
-function matches(s){$('#results').innerHTML=choices.map(([x],i)=>x.toLowerCase().includes(s.toLowerCase())?'<button class=pick onclick="choose('+i+')">'+esc(x)+'</button>':'').join('')||'<p>No matches. Try Custom command.</p>'}
-function choose(i){dialog.close();let [,p,j]=choices[i];if(j!=null){if(!p){if(items.length==1&&JSON.stringify(items[0])==JSON.stringify(fresh(keys[0])))items=[];idx=items.push(fresh(keys[j]))-1}else{data={};cmd=j}}go(p,true)}
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k'){e.preventDefault();searchAll()}if(e.key=='Escape')$('.full')?.classList.remove('full')})
-document.addEventListener('click',e=>{if(!e.target.closest('aside,#menu'))$('aside').classList.remove('show')})
-function saved(){return JSON.parse(localStorage.getItem('azurekit1')||'[]')}
-function saveItem(){modal('Save to this browser','<p>Only save non-sensitive data. Local storage is unencrypted.</p><input id=title maxlength=90 value="'+esc(!page?items[idx].name:titles[page])+'"><br><button class=primary onclick="persist()">Save item</button>')}
-function persist(){try{let name=$('#title').value.trim();if(!name)return toast('Enter a name')
-let state=!page?{items,idx,region,group,tags}:page<3?{cmd,data,manual,custom}:page==3?{cidr}:{raw}
-localStorage.setItem('azurekit1',JSON.stringify([{name,page,state},...saved()]));dialog.close();toast('Saved locally')}catch{toast('Storage unavailable or full')}}
-function library(){try{$('#work').innerHTML='<div class="card pad stack">'+(saved().map(({name,page},i)=>'<div class=row><span class=badge>'+titles[page]+'</span>'+esc(name)+'<button class="push btn" onclick="openItem('+i+')">Open</button><button onclick="removeItem('+i+')">Delete</button></div>').join('')||'Use Save in any tool to keep your work here.')+'</div>'}catch{$('#work').textContent='Browser storage unavailable'}}
-function removeItem(i){if(confirm('Delete saved item?')){let a=saved();a.splice(i,1);localStorage.setItem('azurekit1',JSON.stringify(a));library()}}
-function openItem(i){let {page:p,state:s}=saved()[i];if(!p)({items,idx,region,group,tags}=s);else if(p<3)({cmd,data,manual,custom}=s);else if(p==3)cidr=s.cidr;else raw=s.raw;go(p,true)}
-resetPage()
-</script></html>
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>AzureKit • Admin workspace</title>
+  <link rel="stylesheet" href="css/base.css" /><link
+    rel="stylesheet"
+    href="css/studio.css"
+  />
+  <aside>
+    <div class="brand">
+      <svg viewBox="0 0 36 36">
+        <path fill="#225eea" d="M1 30 13 5H24L12 30Z" />
+        <path fill="#55a6ff" d="M15 5H24L35 30H25Z" />
+        <path fill="#1745b8" d="M11 20H26L35 30H23Z" /></svg
+      >AzureKit
+    </div>
+    <nav></nav>
+    <div class="bottom" id="links"></div>
+  </aside>
+  <main>
+    <header>
+      <button
+        id="menu"
+        onclick="document.querySelector('aside').classList.toggle('show')"
+      >
+        ☰</button
+      ><span>Workspace　 / </span><strong id="crumb"></strong
+      ><button class="push btn" onclick="searchAll()" id="search"></button
+      ><button class="primary" onclick="saveItem()" id="save"></button>
+    </header>
+    <article>
+      <div class="hero">
+        <div>
+          <h1></h1>
+          <p id="desc"></p>
+        </div>
+        <svg viewBox="0 0 310 135" aria-hidden="true">
+          <defs>
+            <pattern
+              id="d"
+              width="12"
+              height="12"
+              patternUnits="userSpaceOnUse"
+            >
+              <circle cx="5" cy="5" r="1" fill="#cad9f1" />
+            </pattern>
+            <linearGradient id="g" x2="1" y2="1">
+              <stop stop-color="#88ceff" />
+              <stop offset="1" stop-color="#3778ff" />
+            </linearGradient>
+            <g id="c">
+              <path fill="#2258de" d="M0 0 45 23V39L0 16Z" />
+              <path fill="#163eae" d="M45 23 90 0V16L45 39Z" />
+              <path
+                fill="url(#g)"
+                stroke="#bfdcff"
+                d="M0 0 45-23 90 0 45 23Z"
+              />
+            </g>
+          </defs>
+          <rect width="310" height="135" fill="url(#d)" />
+          <path
+            fill="none"
+            stroke="#89afff"
+            d="M10 86 65 58 150 98 262 41H300M34 31 159 94 216 65 285 100M101 118 212 61"
+          />
+          <g fill="#407cff">
+            <circle cx="10" cy="86" r="3" />
+            <circle cx="285" cy="100" r="3" />
+            <circle cx="101" cy="118" r="3" />
+          </g>
+          <use href="#c" transform="translate(42 49) scale(.45)" />
+          <use href="#c" transform="translate(230 40) scale(.52)" />
+          <use href="#c" x="111" y="78" />
+          <use href="#c" x="111" y="57" />
+          <use href="#c" x="111" y="36" />
+          <path
+            stroke="white"
+            fill="none"
+            stroke-width="2.5"
+            d="M150 30 138 34 148 41M165 32 175 38 162 42M161 28 152 44"
+          />
+        </svg>
+      </div>
+      <div id="work"></div>
+    </article>
+  </main>
+  <dialog></dialog>
+  <div hidden id="toast"></div>
+  <script src="vendor/yaml.js"></script>
+  <script src="vendor/zip.js"></script>
+  <script src="js/resources.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/project.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/studio.js"></script>
+</html>
